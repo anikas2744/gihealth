@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Neena Health · Prototype</title>
-<meta name="description" content="Neena Health prototype: passive meal capture on Apple Watch, GI insights for patients, and sign-off tools for clinicians.">
+<title>Tera Health · Prototype</title>
+<meta name="description" content="Tera Health prototype: passive meal capture on Apple Watch, GI insights for patients, and sign-off tools for clinicians.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -168,14 +168,14 @@ tr.sel td{background:#FBFAF6}
 <body>
 <div class="app">
   <aside>
-    <div class="brand"><b>N/</b><span>Neena Health</span></div>
+    <div class="brand"><b>T/</b><span>Tera Health</span></div>
     <p class="lede">Every meal captured. <span class="gy">Every insight</span> signed off by the doctor.</p>
     <nav class="nav" aria-label="Demo screens" id="nav"></nav>
     <figure>
-      <img src="hero.jpg" alt="Neena on Apple Watch showing 'Meal detected' next to the iPhone app's Today screen" width="1536" height="1024">
+      <img src="hero.jpg" alt="Tera on Apple Watch showing 'Meal detected' next to the iPhone app's Today screen" width="1536" height="1024">
       <figcaption>Apple Watch + iPhone, how patients see it.</figcaption>
     </figure>
-    <p class="fine">Prototype for clinician feedback. All names and numbers are sample data. Neena does not diagnose; every recommendation is approved by the care team.</p>
+    <p class="fine">Prototype for clinician feedback. All names and numbers are sample data. Tera does not diagnose; every recommendation is approved by the care team.</p>
   </aside>
   <main id="stage" aria-live="polite"></main>
 </div>
@@ -320,12 +320,12 @@ tr.sel td{background:#FBFAF6}
           '<div class="days">' + days.map(function (d) { return '<span>' + d[0] + '</span>'; }).join('') + '</div></div>' +
           '<div class="card" style="padding:4px 16px;gap:0">' +
           [['5/7', '#B42318', 'Dairy → bloating', 'Likely · within 3 hours'], ['2/4', '#B54708', 'Chili oil → cramping', 'Possible · needs more meals'], ['—', '#77736A', 'Coffee', 'Not enough data yet']].map(function (r) { return '<div class="irow"><span class="n" style="color:' + r[1] + '">' + r[0] + '</span><span style="display:flex;flex-direction:column;gap:2px"><span class="t" style="font-size:16px;font-weight:700">' + r[2] + '</span><span style="font-size:12px;color:#5C5952">' + r[3] + '</span></span></div>'; }).join('') + '</div>' +
-          '<div class="plan sent" style="display:block;font-size:17px;line-height:1.25">Neena spots patterns. <span style="color:#5E4A00">Dr. Sinha turns them into a short test.</span> Nothing is cut on a guess.</div>';
+          '<div class="plan sent" style="display:block;font-size:17px;line-height:1.25">Tera spots patterns. <span style="color:#5E4A00">Dr. Sinha turns them into a short test.</span> Nothing is cut on a guess.</div>';
       } else {
         body += '<div class="bub me">Could I be allergic to shellfish?</div><div class="bub">I can’t diagnose that. Your data: <strong>3 of 4</strong> shrimp meals came before cramping within 2 hours. Sent to Dr. Sinha.</div>' +
           '<div class="plan" style="flex-direction:column;align-items:flex-start;gap:10px"><span style="font-size:12px;font-weight:700">Dr. Sinha · signed Tue</span><span class="sent" style="font-size:19px">Let’s pause shellfish for 7 days. <span style="color:#5E4A00">A test, not an allergy diagnosis.</span></span><button class="btn ' + (p.committed ? 'dark' : '') + '" data-a="ptCommit" style="' + (p.committed ? '' : 'background:#fff') + '">' + (p.committed ? 'Committed · day 4 of 7' : 'Commit to this') + '</button></div>' +
           (p.asked ? '<div class="bub me">Can I have dairy-free yogurt?</div><div class="bub">Sent to Dr. Sinha. You’ll get her answer once she signs off.</div>' : '<button class="btn" data-a="ptAsk" style="align-self:flex-start;background:#fff">Ask: “Can I have dairy-free yogurt?”</button>') +
-          '<div style="font-size:12px;color:#5C5952;line-height:1.4;padding:0 4px">Neena never diagnoses. Medical questions go to your care team for sign-off.</div>';
+          '<div style="font-size:12px;color:#5C5952;line-height:1.4;padding:0 4px">Tera never diagnoses. Medical questions go to your care team for sign-off.</div>';
       }
       body += '</div>';
     }

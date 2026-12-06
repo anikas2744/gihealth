@@ -1,4 +1,4 @@
-# Neena Health · clickable prototype
+# Tera Health · clickable prototype
 
 Static site: `index.html` + `hero.jpg`. No build step.
 
