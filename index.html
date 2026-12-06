@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neena Health · Prototype</title>
+<meta name="description" content="Neena Health prototype: passive meal capture on Apple Watch, GI insights for patients, and sign-off tools for clinicians.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--disp:'Inter Tight',Inter,-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;--bg:#F2F1EE;--ink:#111;--g:#77736A;--muted:#5C5952;--card:#fff;--y:#FFD21F;--ydark:#6B4E00;--red:#E5484D;--redT:#B42318;--or:#F97316;--orT:#B54708;--gr:#22A06B;--grT:#1E6B45;--line:#E6E2D8;--dg:#9A978F}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;-webkit-font-smoothing:antialiased}
+button{font-family:inherit;color:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.t{font-family:var(--disp)}
+.gy{color:var(--g)}.dg{color:var(--dg)}.yy{color:var(--y)}
+.sr{position:absolute;left:-9999px}
+/* layout */
+.app{display:grid;grid-template-columns:minmax(300px,380px) minmax(0,1fr);min-height:100vh}
+aside{position:sticky;top:0;height:100vh;overflow-y:auto;padding:32px 28px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:24px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700}
+.brand b{font-family:var(--disp);font-size:26px;font-weight:800;letter-spacing:-.03em}
+.lede{margin:0;font-family:var(--disp);font-size:28px;font-weight:800;line-height:1.08;letter-spacing:-.02em}
+.nav{display:flex;flex-direction:column;gap:6px}
+.nav button{border:0;background:transparent;text-align:left;border-radius:14px;padding:12px 14px;cursor:pointer;display:grid;grid-template-columns:32px 1fr;gap:2px 8px}
+.nav button .n{grid-row:span 2;font-family:var(--disp);font-weight:700;font-size:13px;padding-top:3px}
+.nav button .tt{font-family:var(--disp);font-weight:700;font-size:17px}
+.nav button .ds{font-size:12px;color:var(--muted)}
+.nav button[aria-current="step"]{background:var(--ink);color:#fff}
+.nav button[aria-current="step"] .ds{color:#C9C5BB}
+figure{margin:0;display:flex;flex-direction:column;gap:8px}
+figure img{width:100%;height:auto;border-radius:18px;display:block;background:#fff}
+figcaption{font-size:12px;color:var(--muted)}
+.fine{font-size:12px;color:var(--muted);line-height:1.5;margin-top:auto}
+main{padding:36px 40px 56px;min-width:0;display:flex;flex-direction:column;gap:24px}
+.shead{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:flex-end}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.h1{margin:6px 0 0;font-family:var(--disp);font-size:44px;font-weight:800;line-height:1.02;letter-spacing:-.025em;max-width:820px}
+.pn{display:flex;gap:8px}
+.chip{border:0;background:#fff;border-radius:99px;padding:10px 16px;font-size:13px;font-weight:600;cursor:pointer}
+.chip.dark{background:var(--ink);color:#fff}
+.chip.yel{background:var(--y);color:var(--ink);font-weight:700}
+.chip[aria-pressed="true"]{background:var(--ink);color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start}
+.notes{flex:1 1 260px;max-width:360px;display:flex;flex-direction:column;gap:14px}
+.notes h3{margin:0;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.note{background:#fff;border-radius:18px;padding:16px;font-family:var(--disp);font-size:18px;font-weight:700;line-height:1.22}
+/* watch */
+.wgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:20px}
+.wcard{background:#fff;border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:18px;align-items:center}
+.wcard h2{margin:0;align-self:stretch;font-family:var(--disp);font-size:24px;font-weight:800;letter-spacing:-.01em}
+.watch{position:relative;width:236px;height:284px;border-radius:64px;background:#2A2925;padding:18px;box-shadow:0 20px 40px rgba(17,17,17,.18);flex-shrink:0}
+.watch:after{content:"";position:absolute;right:-9px;top:72px;width:11px;height:42px;border-radius:4px;background:#3D3B35}
+.ws{position:relative;width:200px;height:248px;border-radius:48px;background:#000;color:#fff;overflow:hidden;padding:16px 20px 18px;display:flex;flex-direction:column}
+.wclock{align-self:flex-end;font-size:13px;font-weight:600;color:#fff;margin-right:6px}
+.wbody{flex:1;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.wt{font-family:var(--disp);font-size:20px;font-weight:700;line-height:1.12}
+.wsm{font-size:11px;font-weight:600}
+.rings{position:relative;width:96px;height:96px;margin:0 auto;display:flex;align-items:center;justify-content:center;color:var(--y)}
+.rings .c{position:absolute;inset:0;border-radius:50%;border:3px solid currentColor;animation:rp 2.2s ease-out infinite}
+.rings .c.d1{animation-delay:.73s}.rings .c.d2{animation-delay:1.46s}
+.rings .core{position:relative;width:60px;height:60px;border-radius:50%;border:2.5px solid currentColor;display:flex;align-items:center;justify-content:center;background:#000}
+@keyframes rp{0%{transform:scale(.6);opacity:.9}100%{transform:scale(1.25);opacity:0}}
+.wrow{display:flex;justify-content:space-between;align-items:center}
+.mic{position:relative;width:52px;height:52px;border-radius:50%;border:0;background:var(--y);color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.wpill{border:0;background:#262522;border-radius:99px;padding:8px 12px;font-size:11px;font-weight:600;color:#fff;cursor:pointer}
+.say{display:flex;gap:10px;align-items:center}
+.say .w{flex:1}
+.wave{display:flex;flex-direction:column;gap:4px;align-items:center}
+.wave i{display:block;width:4px;height:22px;border-radius:2px;background:var(--y);animation:wv .8s ease-in-out infinite}
+.wave i:nth-child(2){animation-delay:.2s;height:14px}.wave i:nth-child(3){animation-delay:.4s;height:18px}.wave i:nth-child(4){animation-delay:.1s;height:10px}
+@keyframes wv{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
+.pop{animation:pop .3s ease-out both}@keyframes pop{0%{transform:translateY(6px);opacity:0}100%{transform:none;opacity:1}}
+.steps{list-style:none;margin:0;padding:0;align-self:stretch;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px}
+.steps li{font-family:var(--disp);font-size:15px;font-weight:700;color:#A6A196}
+.steps li.on{color:var(--ink)}
+.ctrls{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.ctrls .chip{background:var(--bg)}
+.ctrls .chip[aria-pressed="true"]{background:var(--ink);color:#fff}
+/* phone */
+.phone{flex-shrink:0;width:399px;border-radius:58px;background:#1A1A18;padding:12px;box-shadow:0 24px 50px rgba(17,17,17,.2)}
+.pscreen{position:relative;width:375px;height:780px;border-radius:46px;overflow:hidden;background:var(--bg);display:flex;flex-direction:column}
+.pscroll{flex:1;overflow-y:auto;display:flex;flex-direction:column}
+.tabbar{display:flex;background:#fff;padding:8px 8px 20px;border-top:1px solid var(--line)}
+.tabbar button{flex:1;border:0;background:transparent;padding:8px 0;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;font-weight:700;color:var(--g);cursor:pointer}
+.tabbar button[aria-current="page"]{color:var(--ink)}
+.hero{background:var(--ink);color:#fff;padding:24px 22px 44px;display:flex;flex-direction:column;gap:16px}
+.hero .top{display:flex;justify-content:space-between;align-items:flex-start}
+.big{font-family:var(--disp);font-size:60px;font-weight:800;line-height:.9;letter-spacing:-.03em}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--y);vertical-align:top;margin:6px 0 0 6px}
+.hero h1{margin:0;font-family:var(--disp);font-size:24px;font-weight:700;line-height:1.22;letter-spacing:-.01em}
+.stats{display:flex;flex-wrap:wrap;gap:10px 16px;font-size:13px;font-weight:600}
+.stats span{display:flex;gap:6px;align-items:center}
+.sheet{margin-top:-24px;background:var(--bg);border-radius:26px 26px 0 0;padding:20px 14px 24px;display:flex;flex-direction:column;gap:12px}
+.sh{display:flex;justify-content:space-between;align-items:baseline;padding:0 4px}
+.sh h2{margin:0;font-family:var(--disp);font-size:18px;font-weight:700}
+.meals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.meal{text-align:left;background:#fff;border:2px solid #fff;border-radius:18px;padding:12px 10px;min-height:178px;display:flex;flex-direction:column;gap:4px;cursor:pointer}
+.meal.empty{background:transparent;border:2px dashed #C9C5BB}
+.meal[aria-pressed="true"]{border:2px solid var(--ink)}
+.meal .lb{font-size:12px;font-weight:700;margin-top:6px}
+.meal .tm{font-size:12px;color:var(--muted)}
+.meal .nm{font-family:var(--disp);font-size:15px;font-weight:700;line-height:1.15;margin-top:4px}
+.tag{margin-top:auto;display:flex;align-items:center;gap:5px;font-size:11px;font-weight:700;white-space:nowrap}
+.tag i{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.card{background:#fff;border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.sent{font-family:var(--disp);font-size:20px;font-weight:700;line-height:1.22}
+.btns{display:flex;gap:8px}
+.btn{border:0;border-radius:99px;padding:12px 16px;font-size:14px;font-weight:600;cursor:pointer;background:var(--bg)}
+.btn.dark{background:var(--ink);color:#fff}
+.btn.grow{flex:1}
+.btn.done{background:#E3F4EA;color:var(--grT)}
+.plan{background:var(--y);border-radius:20px;padding:16px;display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.streak{display:flex;gap:6px}.streak i{width:14px;height:14px;border-radius:50%;background:rgba(17,17,17,.18)}.streak i.on{background:var(--ink)}
+.phead{padding:26px 22px 4px;display:flex;flex-direction:column;gap:6px}
+.phead h1{margin:0;font-family:var(--disp);font-size:28px;font-weight:800;line-height:1.08;letter-spacing:-.02em}
+.pbody{padding:12px 14px 22px;display:flex;flex-direction:column;gap:12px}
+.syms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.sym{border:0;background:#fff;border-radius:16px;padding:14px 4px;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:13px;font-weight:600;cursor:pointer}
+.sym[aria-pressed="true"]{background:var(--ink);color:#fff}
+.seg{display:flex;background:#fff;border-radius:99px;padding:4px}
+.seg button{flex:1;border:0;background:transparent;border-radius:99px;padding:10px;font-size:13px;font-weight:600;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.inp{flex:1;min-width:0;border:0;background:var(--bg);border-radius:99px;padding:12px 16px;font-family:inherit;font-size:14px}
+.lolli{display:flex;align-items:flex-end;height:130px;border-bottom:1px dashed #D6D2C7}
+.lolli div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.lolli b{width:12px;height:12px;border-radius:50%}.lolli s{width:2px;text-decoration:none}
+.days{display:flex}.days span{flex:1;text-align:center;font-size:11px;color:var(--muted)}
+.irow{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.irow:last-child{border-bottom:0}
+.irow .n{width:74px;font-family:var(--disp);font-size:32px;font-weight:800;letter-spacing:-.02em}
+.bub{max-width:86%;border-radius:20px 20px 20px 6px;padding:12px 15px;font-size:14px;line-height:1.45;background:#fff}
+.bub.me{align-self:flex-end;background:var(--ink);color:#fff;border-radius:20px 20px 6px 20px}
+.ev{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 8px;padding:12px 0;border-bottom:1px solid var(--line)}
+.ev:last-child{border-bottom:0}
+.ev .w{grid-column:1/-1;font-size:12px;font-weight:700;color:var(--muted)}
+.ev span{display:flex;gap:6px;align-items:center;font-size:14px;font-weight:700}
+textarea{border:0;background:#fff;border-radius:16px;padding:12px;font-family:inherit;font-size:14px;resize:vertical}
+/* dashboard */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+.kpi{background:#fff;border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:16px}
+.kpi .hd{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600}
+.kpi .ic{width:28px;height:28px;border-radius:8px;background:var(--bg);display:flex;align-items:center;justify-content:center}
+.kpi .v{font-family:var(--disp);font-size:48px;font-weight:500;line-height:.9;letter-spacing:-.03em}
+.split{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start}
+.panel{background:#fff;border-radius:20px;padding:20px;min-width:0}
+table{width:100%;min-width:620px;border-collapse:collapse;font-size:14px}
+th{text-align:left;padding:10px;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+td{padding:14px 10px;vertical-align:top;border-top:1px solid var(--line);line-height:1.45}
+tr.sel td{background:#FBFAF6}
+.pname{border:0;background:transparent;padding:0;text-align:left;cursor:pointer}
+.pname b{display:block;font-family:var(--disp);font-size:17px;font-weight:800}
+.pname span{display:flex;align-items:center;gap:6px;margin-top:4px;font-size:12px;font-weight:600}
+.pname i{width:8px;height:8px;border-radius:50%}
+.chart{position:relative;height:140px;display:flex;align-items:flex-end;border-bottom:1px dashed #D6D2C7}
+.chart div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.chart b{width:9px;height:9px;border-radius:50%;background:var(--ink)}.chart s{width:2px;background:var(--ink);text-decoration:none}
+.chart svg{position:absolute;inset:0;width:100%;height:100%}
+.evd{display:grid;grid-template-columns:1.1fr 1fr 1fr 1fr;gap:8px;font-size:13px;padding:10px 0;border-top:1px solid var(--line)}
+.study{background:var(--ink);color:#fff;border-radius:22px;padding:26px;display:flex;flex-wrap:wrap;gap:24px;align-items:flex-end;justify-content:space-between}
+@media (max-width:1000px){.app{grid-template-columns:1fr}aside{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}main{padding:24px 16px 48px}.h1{font-size:34px}figure{max-width:520px}}
+@media (max-width:440px){.phone{width:100%;padding:8px;border-radius:44px}.pscreen{width:100%;border-radius:36px}}
+@media (prefers-reduced-motion:reduce){.rings .c,.wave i,.pop{animation:none}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <div class="brand"><b>N/</b><span>Neena Health</span></div>
+    <p class="lede">Every meal captured. <span class="gy">Every insight</span> signed off by the doctor.</p>
+    <nav class="nav" aria-label="Demo screens" id="nav"></nav>
+    <figure>
+      <img src="hero.jpg" alt="Neena on Apple Watch showing 'Meal detected' next to the iPhone app's Today screen" width="1536" height="1024">
+      <figcaption>Apple Watch + iPhone, how patients see it.</figcaption>
+    </figure>
+    <p class="fine">Prototype for clinician feedback. All names and numbers are sample data. Neena does not diagnose; every recommendation is approved by the care team.</p>
+  </aside>
+  <main id="stage" aria-live="polite"></main>
+</div>
+<script>
+(function () {
+  'use strict';
+  /* ---------- icons ---------- */
+  var P = {
+    utensils: 'M7 3v8 M4 3v5a3 3 0 0 0 6 0V3 M7 11v10 M17 3c-2 0-3 3-3 7h3v11',
+    mic: 'M9 6a3 3 0 0 1 6 0v5a3 3 0 0 1-6 0z M5 11a7 7 0 0 0 14 0 M12 18v3',
+    check: 'M5 12.5l4.5 4.5L19 7.5',
+    heart: 'M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 12 5.6 5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z',
+    clock: 'M12 7v5l3 2 M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z',
+    bell: 'M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9 M10.3 21a1.94 1.94 0 0 0 3.4 0',
+    flag: 'M4 21V4 M4 4h12l-2 4 2 4H4',
+    moon: 'M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z',
+    sunrise: 'M12 3v3 M5 8l2 2 M19 8l-2 2 M3 16h18 M7 16a5 5 0 0 1 10 0 M6 20h12',
+    sun: 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z M12 2v2 M12 20v2 M4.9 4.9l1.4 1.4 M17.7 17.7l1.4 1.4 M2 12h2 M20 12h2 M4.9 19.1l1.4-1.4 M17.7 6.3l1.4-1.4',
+    home: 'M3 11l9-7 9 7v9H3z', plus: 'M12 5v14 M5 12h14', chart: 'M4 20V10 M10 20V4 M16 20v-7 M22 20H2',
+    chat: 'M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z',
+    star: 'M12 3l1.9 5.8H20l-4.9 3.6 1.9 5.8L12 14.6l-5 3.6 1.9-5.8L4 8.8h6.1z',
+    users: 'M16 20v-1a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v1 M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M22 20v-1a4 4 0 0 0-3-3.9 M16 3.1a4 4 0 0 1 0 7.8',
+    pen: 'M12 20h9 M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z'
+  };
+  function ic(name, size, color, sw) {
+    return '<svg width="' + (size || 20) + '" height="' + (size || 20) + '" viewBox="0 0 24 24" fill="none" stroke="' + (color || 'currentColor') + '" stroke-width="' + (sw || 2) + '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + (P[name] || name) + '"></path></svg>';
+  }
+  function words(list) { return list.map(function (w) { return w[1] ? '<span>' + w[0] + '</span>' : '<span class="gy">' + w[0] + '</span>'; }).join(' '); }
+
+  /* ---------- state ---------- */
+  var MEAL_WORDS = [['Turkey', 1], ['sandwich', 1], ['with', 0], ['eggs', 1], ['and', 0], ['chili', 1], ['oil', 1]];
+  var GREAT = [['I', 0], ['feel', 0], ['great!', 1]];
+  var SYM = [['Kind', 0], ['of', 0], ['bloated', 1], ['and', 0], ['crampy', 1]];
+  var S = {
+    screen: 0,
+    meal: { step: 'buzz', n: 0 },
+    chk: { step: 'prompt', n: 0, words: SYM, trig: 'time' },
+    pt: { tab: 'today', meal: 'breakfast', picked: { Bloating: true }, level: 'Mild', saved: false, committed: true, asked: false },
+    cl: { view: 'list', ok: {} },
+    db: { sel: 'sam', ok: {}, role: 'phys' }
+  };
+  var timers = {};
+  function speak(key, list, end) {
+    clearInterval(timers[key]);
+    var st = S[key]; st.step = 'speaking'; st.n = 1; if (key === 'chk') st.words = list;
+    timers[key] = setInterval(function () {
+      st.n += 1;
+      if (st.n > list.length) { clearInterval(timers[key]); st.step = end; }
+      render();
+    }, 420);
+  }
+  function go(key, step) { clearInterval(timers[key]); S[key].step = step; S[key].n = 0; }
+
+  var SCREENS = [
+    { t: 'Apple Watch', d: 'Meal detection + symptom check-in', eyebrow: '01 / 04 · Patient · Apple Watch', h: 'Eats. <span class="gy">Buzz.</span> Says it. <span class="gy">Logged.</span>' },
+    { t: 'Patient app', d: 'Meals, patterns, the doctor’s plan', eyebrow: '02 / 04 · Patient · iPhone', h: 'Sam sees <span class="gy">his day as</span> a sentence, <span class="gy">not a spreadsheet.</span>' },
+    { t: 'Clinician app', d: 'One-tap sign-off on the go', eyebrow: '03 / 04 · Clinician · iPhone', h: 'AI suggests. <span class="gy">You decide,</span> in one tap.' },
+    { t: 'Clinician dashboard', d: 'Review queue + study view', eyebrow: '04 / 04 · Clinician · Desktop', h: '' }
+  ];
+
+  /* ---------- screen 1: watch ---------- */
+  function watchMeal() {
+    var s = S.meal, b = '';
+    if (s.step === 'buzz') {
+      b = '<button data-a="mealListen" aria-label="Meal detected. Tap to respond" style="border:0;background:transparent;cursor:pointer;display:flex;flex-direction:column;gap:12px;color:#fff;padding:0">' +
+        '<span class="rings"><span class="c"></span><span class="c d1"></span><span class="c d2"></span><span class="core">' + ic('utensils', 28, '#FFD21F', 2.2) + '</span></span>' +
+        '<span class="wt" style="text-align:center">Meal detected<br><span class="dg" style="font-size:16px">Tap to log</span></span></button>';
+    } else if (s.step === 'listen') {
+      b = '<div class="wt pop"><span class="dg">Hi Sam,</span><br><span class="dg">what’s for</span> lunch?</div>' +
+        '<div class="wrow"><button class="mic" data-a="mealSpeak" aria-label="Say what you are eating">' + ic('mic', 22) + '</button><button class="wpill" data-a="mealLater">Can’t talk</button></div>';
+    } else if (s.step === 'speaking') {
+      b = '<div class="say"><div class="w wt">' + MEAL_WORDS.slice(0, s.n).map(function (w) { return '<span' + (w[1] ? '' : ' class="dg"') + '>' + w[0] + '</span>'; }).join(' ') + '</div><div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div><div class="wsm yy">Listening</div>';
+    } else if (s.step === 'done') {
+      b = '<div class="pop" style="display:flex;flex-direction:column;gap:8px"><span class="rings" style="width:70px;height:70px;margin:0"><span class="c"></span><span class="core" style="width:48px;height:48px">' + ic('check', 24, '#FFD21F', 2.8) + '</span></span><div class="wt" style="font-size:30px;color:#FFD21F">Yum.</div><div class="wt" style="font-size:17px">Lunch <span class="dg">logged at</span> 12:41</div></div>';
+    } else {
+      b = '<div class="pop" style="display:flex;flex-direction:column;gap:10px">' + ic('bell', 26, '#FFD21F') + '<div class="wt">No problem.<br><span class="dg">We’ll ask in the</span> app <span class="dg">later.</span></div></div>';
+    }
+    var order = ['buzz', 'listen', 'speaking', 'done'];
+    var at = s.step === 'later' ? 1 : order.indexOf(s.step);
+    var steps = ['01 Buzz on first bites', '02 Asks what you’re eating', '03 You say it', '04 Logged'].map(function (t, i) { return '<li class="' + (i === at ? 'on' : '') + '">' + t + '</li>'; }).join('');
+    return '<div class="wcard"><h2>Meal detection <span class="gy">· hands-free</span></h2>' +
+      '<div class="watch"><div class="ws"><span class="wclock">' + (s.step === 'done' ? '12:41' : '12:38') + '</span><div class="wbody">' + b + '</div></div></div>' +
+      '<ol class="steps">' + steps + '</ol>' +
+      '<div class="ctrls"><button class="chip" data-a="mealRestart">Restart</button><button class="chip" data-a="mealLater">No answer · 45 s</button></div></div>';
+  }
+  function watchCheck() {
+    var s = S.chk, b = '', isHr = s.trig === 'hr';
+    if (s.step === 'prompt') {
+      b = '<div class="wsm yy" style="display:flex;gap:6px;align-items:center">' + ic(isHr ? 'heart' : 'clock', 13, '#FFD21F', 2.5) + (isHr ? '+14 bpm since lunch' : '30 min after lunch') + '</div>' +
+        '<div class="wt"><span class="dg">Hi Sam,</span> how <span class="dg">do you</span> feel?</div>' +
+        '<div class="wrow"><button class="mic" data-a="chkSym" aria-label="Answer by voice">' + ic('mic', 22) + '</button><button class="wpill" data-a="chkLater">Can’t talk</button></div>';
+    } else if (s.step === 'speaking') {
+      b = '<div class="say"><div class="w wt">' + s.words.slice(0, s.n).map(function (w) { return '<span' + (w[1] ? '' : ' class="dg"') + '>' + w[0] + '</span>'; }).join(' ') + '</div><div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div><div class="wsm yy">Listening</div>';
+    } else if (s.step === 'great') {
+      b = '<div class="pop" style="display:flex;flex-direction:column;gap:8px">' + ic('check', 34, '#FFD21F', 2.8) + '<div class="wt" style="font-size:24px"><span class="dg">Feeling</span><br>great.</div><div class="wsm dg">Logged · no symptoms</div></div>';
+    } else if (s.step === 'sym') {
+      b = '<div class="pop" style="display:flex;flex-direction:column;gap:8px">' + ic('flag', 26, '#FFD21F') + '<div class="wt" style="font-size:19px">Got it. Bloating <span class="dg">+</span> cramping <span class="dg">sent to</span> Dr.&nbsp;Sinha.</div></div>';
+    } else {
+      b = '<div class="pop" style="display:flex;flex-direction:column;gap:10px">' + ic('bell', 26, '#FFD21F') + '<div class="wt">Marked <span class="dg">for</span> later.<br><span class="dg">We’ll ask in the</span> app.</div></div>';
+    }
+    return '<div class="wcard"><h2>Symptom check-in <span class="gy">· after meals</span></h2>' +
+      '<div class="ctrls" role="group" aria-label="What started the check-in"><button class="chip" data-a="trigTime" aria-pressed="' + !isHr + '">30 min after eating</button><button class="chip" data-a="trigHr" aria-pressed="' + isHr + '">Heart rate shift</button></div>' +
+      '<div class="watch"><div class="ws"><span class="wclock">1:11</span><div class="wbody">' + b + '</div></div></div>' +
+      '<div class="ctrls"><button class="chip" data-a="chkGreat">Sam: “I feel great”</button><button class="chip" data-a="chkSym">Sam: “Bloated, crampy”</button><button class="chip" data-a="chkLater">No answer</button><button class="chip" data-a="chkRestart">Restart</button></div></div>';
+  }
+
+  /* ---------- screen 2: patient app ---------- */
+  var MEALS = [
+    { id: 'breakfast', label: 'Breakfast', time: '8:10 AM', icon: 'sunrise', name: 'Greek yogurt & granola', tag: 'Trigger', tc: '#B42318', dot: '#E5484D', detail: [['Yogurt', 1], ['came before your', 0], ['bloating', 1], ['5 of the last 7 times.', 0]] },
+    { id: 'lunch', label: 'Lunch', time: '12:41 PM', icon: 'sun', name: 'Turkey sandwich, eggs, chili oil', tag: 'Watch', tc: '#B54708', dot: '#F97316', detail: [['Chili oil', 1], ['came before', 0], ['cramping', 1], ['2 of 4 times. Too early to tell.', 0]] },
+    { id: 'dinner', label: 'Dinner', time: 'Not yet', icon: 'moon', name: 'Your watch will buzz', tag: 'Waiting', tc: '#5C5952', dot: '#C9C5BB', empty: true, detail: [['Nothing yet.', 1], ['We’ll buzz you on your', 0], ['first bites.', 1]] }
+  ];
+  var SYMS = [['Bloating', 'M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16z M9 12h6 M12 9v6'], ['Cramping', 'M3 12l3-4 3 8 3-8 3 8 3-8 3 4'], ['Rumbling', 'M2 10c2-3 4-3 6 0s4 3 6 0 4-3 6 0 M2 16c2-3 4-3 6 0s4 3 6 0 4-3 6 0'], ['Nausea', 'M12 12a2 2 0 1 1 2-2 4 4 0 1 1-4-4 6 6 0 1 1-6 6'], ['Urgency', 'M12 3l9 16H3z M12 10v4 M12 17h.01'], ['Tired', P.moon], ['Feeling fine', 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z M8.5 14a4 4 0 0 0 7 0 M9 9.5h.01 M15 9.5h.01']];
+  function patientApp() {
+    var p = S.pt, body = '';
+    if (p.tab === 'today') {
+      var sel = MEALS.filter(function (m) { return m.id === p.meal; })[0];
+      body = '<div class="hero"><div class="top"><div><span class="big">05</span><span class="dot" aria-hidden="true"></span></div><div class="t dg" style="text-align:right;font-size:16px;font-weight:600;line-height:1.2">Dec ’26<br>Saturday</div></div>' +
+        '<h1><span class="dg">Good afternoon,</span> Sam. <span class="dg">You’ve logged</span> 2 meals <span class="dg">and</span> 1 possible trigger. <span class="dg">Your gut is</span> mostly calm.</h1>' +
+        '<div class="stats"><span>' + ic('heart', 15, '#FF6B6B', 2.4) + '+14 bpm after lunch</span><span>' + ic('moon', 15, '#B9B3FF', 2.4) + '7 h 20 m</span><span>' + ic('check', 15, '#FFD21F', 2.6) + 'Plan day 4/7</span></div></div>' +
+        '<div class="sheet"><div class="sh"><h2>Today’s meals</h2><span style="font-size:12px;color:#5C5952">Tap one</span></div><div class="meals">' +
+        MEALS.map(function (m) {
+          return '<button class="meal' + (m.empty ? ' empty' : '') + '" data-a="ptMeal" data-v="' + m.id + '" aria-pressed="' + (m.id === p.meal) + '">' + ic(m.icon, 22, '#111') +
+            '<span class="lb">' + m.label + '</span><span class="tm">' + m.time + '</span><span class="nm">' + m.name + '</span><span class="tag" style="color:' + m.tc + '"><i style="background:' + m.dot + '"></i>' + m.tag + '</span></button>';
+        }).join('') + '</div>' +
+        '<div class="card"><div class="sent">' + words(sel.detail) + '</div><div class="btns"><button class="btn dark grow" data-a="ptTab" data-v="log">Log how I feel</button><button class="btn" data-a="ptTab" data-v="insights">Why?</button></div></div>' +
+        '<div class="plan"><div style="display:flex;flex-direction:column;gap:10px"><span style="font-size:12px;font-weight:700">Dr. Sinha’s plan</span><span class="t" style="font-size:22px;font-weight:800;line-height:1.05">Pause shellfish<br>for 7 days</span><span class="streak" aria-label="Day 4 of 7"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></div><div class="t" style="font-size:40px;font-weight:800;line-height:1">4<span style="color:#6B4E00">/7</span></div></div></div>';
+    } else {
+      var heads = { log: ['Fill in the gaps', [['How did you feel after', 0], ['lunch?', 1]]], insights: ['This week', [['Dairy', 1], ['keeps showing up before', 0], ['bloating.', 1]]], ask: ['Your care team', [['Ask anything.', 1], ['Dr. Sinha signs off on every answer.', 0]]] };
+      var h = heads[p.tab];
+      body = '<div class="phead"><span class="eyebrow">' + h[0] + '</span><h1>' + words(h[1]) + '</h1></div><div class="pbody">';
+      if (p.tab === 'log') {
+        body += '<div style="font-size:13px;color:#5C5952;padding:0 4px">Turkey sandwich, eggs, chili oil · 12:41 PM</div><div class="syms">' +
+          SYMS.map(function (s) { return '<button class="sym" data-a="ptSym" data-v="' + s[0] + '" aria-pressed="' + !!p.picked[s[0]] + '">' + ic(s[1], 24) + s[0] + '</button>'; }).join('') + '</div>' +
+          '<div class="seg" role="group" aria-label="How bad">' + ['Mild', 'Moderate', 'Severe'].map(function (l) { return '<button data-a="ptLevel" data-v="' + l + '" aria-pressed="' + (p.level === l) + '">' + l + '</button>'; }).join('') + '</div>' +
+          '<div class="card"><div class="sent" style="font-size:18px"><span class="gy">Your watch noticed eating at</span> 7:10 PM. <span class="gy">What was it?</span></div><div class="btns"><label class="sr" for="missed">Missed meal</label><input class="inp" id="missed" placeholder="pad thai with shrimp"><button class="mic" aria-label="Say it instead" style="width:46px;height:46px">' + ic('mic', 20) + '</button></div></div>' +
+          '<button class="btn dark" data-a="ptSave" style="padding:15px;font-size:15px">' + (p.saved ? 'Saved · shared with Dr. Sinha’s team' : 'Save') + '</button>';
+      } else if (p.tab === 'insights') {
+        var days = [['M', 72, 1], ['T', 28, 0], ['W', 64, 1], ['T', 20, 0], ['F', 84, 1], ['S', 36, 0], ['S', 14, 0]];
+        body += '<div class="card" style="gap:10px"><div style="display:flex;justify-content:space-between;font-size:12px;color:#5C5952"><span>Symptom level · this week</span><span style="display:flex;align-items:center;gap:5px"><i style="width:8px;height:8px;border-radius:50%;background:#E5484D"></i>dairy day</span></div>' +
+          '<div class="lolli">' + days.map(function (d) { var c = d[2] ? '#E5484D' : '#111'; return '<div><b style="background:' + c + '"></b><s style="height:' + d[1] + 'px;background:' + c + '"></s></div>'; }).join('') + '</div>' +
+          '<div class="days">' + days.map(function (d) { return '<span>' + d[0] + '</span>'; }).join('') + '</div></div>' +
+          '<div class="card" style="padding:4px 16px;gap:0">' +
+          [['5/7', '#B42318', 'Dairy → bloating', 'Likely · within 3 hours'], ['2/4', '#B54708', 'Chili oil → cramping', 'Possible · needs more meals'], ['—', '#77736A', 'Coffee', 'Not enough data yet']].map(function (r) { return '<div class="irow"><span class="n" style="color:' + r[1] + '">' + r[0] + '</span><span style="display:flex;flex-direction:column;gap:2px"><span class="t" style="font-size:16px;font-weight:700">' + r[2] + '</span><span style="font-size:12px;color:#5C5952">' + r[3] + '</span></span></div>'; }).join('') + '</div>' +
+          '<div class="plan sent" style="display:block;font-size:17px;line-height:1.25">Neena spots patterns. <span style="color:#5E4A00">Dr. Sinha turns them into a short test.</span> Nothing is cut on a guess.</div>';
+      } else {
+        body += '<div class="bub me">Could I be allergic to shellfish?</div><div class="bub">I can’t diagnose that. Your data: <strong>3 of 4</strong> shrimp meals came before cramping within 2 hours. Sent to Dr. Sinha.</div>' +
+          '<div class="plan" style="flex-direction:column;align-items:flex-start;gap:10px"><span style="font-size:12px;font-weight:700">Dr. Sinha · signed Tue</span><span class="sent" style="font-size:19px">Let’s pause shellfish for 7 days. <span style="color:#5E4A00">A test, not an allergy diagnosis.</span></span><button class="btn ' + (p.committed ? 'dark' : '') + '" data-a="ptCommit" style="' + (p.committed ? '' : 'background:#fff') + '">' + (p.committed ? 'Committed · day 4 of 7' : 'Commit to this') + '</button></div>' +
+          (p.asked ? '<div class="bub me">Can I have dairy-free yogurt?</div><div class="bub">Sent to Dr. Sinha. You’ll get her answer once she signs off.</div>' : '<button class="btn" data-a="ptAsk" style="align-self:flex-start;background:#fff">Ask: “Can I have dairy-free yogurt?”</button>') +
+          '<div style="font-size:12px;color:#5C5952;line-height:1.4;padding:0 4px">Neena never diagnoses. Medical questions go to your care team for sign-off.</div>';
+      }
+      body += '</div>';
+    }
+    var tabs = [['today', 'Today', 'home'], ['log', 'Log', 'plus'], ['insights', 'Insights', 'chart'], ['ask', 'Ask', 'chat']].map(function (t) {
+      return '<button data-a="ptTab" data-v="' + t[0] + '"' + (p.tab === t[0] ? ' aria-current="page"' : '') + '>' + ic(t[2], 22) + t[1] + '</button>';
+    }).join('');
+    return '<div class="phone"><div class="pscreen"><div class="pscroll" id="ptScroll">' + body + '</div><nav class="tabbar" aria-label="Patient app">' + tabs + '</nav></div></div>';
+  }
+
+  /* ---------- screen 3: clinician app ---------- */
+  function signBtn(ok, id, label, extraClass) {
+    return '<button class="btn ' + (ok[id] ? 'done' : 'dark') + ' ' + (extraClass || '') + '" data-a="clOk" data-v="' + id + '">' + (ok[id] ? 'Signed · sent' : label) + '</button>';
+  }
+  function clinicianApp() {
+    var c = S.cl, ok = c.ok, body;
+    var pending = ['sam', 'q', 'stacy', 'marcus'].filter(function (i) { return !ok[i]; }).length;
+    if (c.view === 'list') {
+      body = '<div class="hero" style="gap:14px"><div style="display:flex;justify-content:space-between;font-size:13px;font-weight:600" class="dg"><span>Dr. Sinha · GI clinic</span><span>Sample data</span></div>' +
+        '<h1 style="font-size:26px"><span class="dg">Good morning.</span> ' + pending + ' items <span class="dg">need your sign-off.</span> Sam <span class="dg">may be starting a</span> flare.</h1></div>' +
+        '<div class="sheet">' +
+        '<div class="card" style="box-shadow:inset 0 0 0 2px #E5484D"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><span class="t" style="font-size:20px;font-weight:800">Sam Patel</span><span style="font-size:12px;font-weight:700;color:#B42318">High priority · Crohn’s</span></div>' +
+        '<div class="sent" style="font-size:17px">Symptoms <span class="gy">8 of last 10 days.</span> Heart rate <span class="gy">+14 bpm after meals for</span> 6 days.</div>' +
+        '<div style="display:flex;gap:8px;font-size:13px;line-height:1.45">' + ic('star', 16) + '<span><strong>Suggested:</strong> move up his visit; consider a calprotectin test.</span></div>' +
+        '<div class="btns">' + signBtn(ok, 'sam', 'Approve', 'grow') + '<button class="btn">Edit</button></div></div>' +
+        '<div class="card"><span style="font-size:12px;font-weight:700;color:#5C5952">Question from Sam</span><span class="sent" style="font-size:18px">“Can I have dairy-free yogurt?”</span><span style="font-size:13px;line-height:1.45"><strong>Draft:</strong> Yes. Lactose-free or plant-based yogurt fits his current plan.</span>' + signBtn(ok, 'q', 'Approve & send') + '</div>' +
+        '<div class="card"><div style="display:flex;justify-content:space-between;align-items:baseline"><span class="t" style="font-size:18px;font-weight:800">Stacy Kim</span><span style="font-size:12px;font-weight:600;color:#5C5952">IBS-D</span></div><div class="sent" style="font-size:16px">' + words([['Gluten →', 1], ['28% more symptom days.', 1], ['Suggest a 2-week gluten-free trial.', 0]]) + '</div><div class="btns">' + signBtn(ok, 'stacy', 'Approve', 'grow') + '<button class="btn" data-a="clView" data-v="detail">See why</button></div></div>' +
+        '<div class="card"><div style="display:flex;justify-content:space-between;align-items:baseline"><span class="t" style="font-size:18px;font-weight:800">Marcus Lee</span><span style="font-size:12px;font-weight:600;color:#5C5952">IBS-M</span></div><div class="sent" style="font-size:16px">' + words([['Shellfish pause done:', 0], ['no change.', 1], ['Unlikely a trigger. Suggest reintroducing.', 0]]) + '</div>' + signBtn(ok, 'marcus', 'Approve') + '</div>' +
+        '</div>';
+    } else {
+      body = '<div class="pbody" style="padding:22px 18px 24px;gap:14px"><button class="btn" data-a="clView" data-v="list" style="align-self:flex-start;background:#fff">← Back</button>' +
+        '<div><div class="t" style="font-size:32px;font-weight:800;letter-spacing:-.02em">Stacy Kim</div><div style="font-size:13px;color:#5C5952">IBS-D · 5 weeks · 91% of meals captured</div></div>' +
+        '<div class="sent" style="font-size:21px">Gluten <span class="gy">meals led to</span> 28% more <span class="gy">symptom days; heart rate rose</span> +11 bpm <span class="gy">after them.</span></div>' +
+        '<div class="plan" style="display:block"><div style="font-size:12px;font-weight:700">Suggested</div><div class="t" style="font-size:20px;font-weight:800">Gluten-free for 2 weeks</div></div>' +
+        '<div class="card" style="padding:4px 14px;gap:0">' + [['Tue · 12:30 PM', 'Pasta', '+18', 'Cramping 6'], ['Thu · 7:45 PM', 'Pizza', '+13', 'Bloating 5'], ['Sat · 9:00 AM', 'Bagel', '+9', 'Urgency 4']].map(function (x) {
+          return '<div class="ev"><span class="w">' + x[0] + '</span><span>' + ic('utensils', 15) + x[1] + '</span><span style="color:#B42318">' + ic('heart', 15, '#B42318', 2.2) + x[2] + '</span><span>' + x[3] + '</span></div>';
+        }).join('') + '</div>' +
+        '<button class="btn ' + (ok.stacy ? 'done' : 'dark') + '" data-a="clOk" data-v="stacy" style="padding:15px;font-size:15px">' + (ok.stacy ? 'Signed · sent to Stacy' : 'Approve & send to Stacy') + '</button>' +
+        '<label for="clnote" style="font-size:13px;font-weight:600">Disagree or add a note</label><textarea id="clnote" rows="2" placeholder="No, I don’t think so because…"></textarea></div>';
+    }
+    return '<div class="phone"><div class="pscreen"><div class="pscroll" id="clScroll">' + body + '</div></div></div>';
+  }
+
+  /* ---------- screen 4: dashboard ---------- */
+  var PATIENTS = [
+    { id: 'sam', name: 'Sam Patel', cond: 'Crohn’s', tag: 'High alert', tc: '#B42318', dot: '#E5484D', diet: false, cap: '84%', signal: 'Symptoms 8 of last 10 days · heart rate +14 bpm after meals for 6 days', rec: 'Move up visit; consider calprotectin',
+      w: [['Rising', 0], ['post-meal heart rate', 1], ['and', 0], ['more symptom days', 1], ['look like his March flare.', 0]],
+      b: [20, 15, 30, 25, 45, 50, 40, 65, 70, 60, 75, 80, 72, 85], hr: [30, 32, 35, 33, 45, 50, 48, 62, 70, 66, 74, 80, 78, 88],
+      ev: [['Fri 1:10 PM', 'Burrito', '+16 bpm', 'Cramping 7'], ['Thu 7:30 PM', 'Pasta', '+14 bpm', 'Urgency 6'], ['Wed 12:40 PM', 'Soup', '+12 bpm', 'Fatigue 6']] },
+    { id: 'stacy', name: 'Stacy Kim', cond: 'IBS-D', tag: 'Review', tc: '#6B4E00', dot: '#FFD21F', diet: true, cap: '91%', signal: '28% more symptom days after gluten meals · heart rate +11 bpm after them', rec: 'Gluten-free trial, 2 weeks',
+      w: [['Gluten', 1], ['meals led to', 0], ['28% more symptom days', 1], ['over 5 weeks.', 0]],
+      b: [55, 20, 60, 15, 25, 70, 20, 65, 10, 20, 58, 15, 62, 18], hr: [55, 30, 58, 28, 32, 66, 30, 62, 26, 30, 57, 28, 60, 30],
+      ev: [['Tue 12:30 PM', 'Pasta', '+18 bpm', 'Cramping 6'], ['Thu 7:45 PM', 'Pizza', '+13 bpm', 'Bloating 5'], ['Sat 9:00 AM', 'Bagel', '+9 bpm', 'Urgency 4']] },
+    { id: 'marcus', name: 'Marcus Lee', cond: 'IBS-M', tag: 'Test done', tc: '#1E6B45', dot: '#22A06B', diet: true, cap: '88%', signal: 'Shellfish pause finished · no change in symptom days', rec: 'End pause; reintroduce shellfish',
+      w: [['Shellfish', 1], ['made', 0], ['no difference.', 1], ['Same symptom days with and without it.', 0]],
+      b: [40, 35, 45, 38, 42, 36, 40, 44, 39, 41, 37, 43, 40, 38], hr: [40, 38, 42, 40, 41, 39, 40, 42, 40, 41, 39, 42, 40, 39],
+      ev: [['Days 1–7', 'No shellfish', 'No change', '4 days'], ['Week before', 'Shellfish ×3', 'No change', '4 days']] },
+    { id: 'lena', name: 'Lena Ortiz', cond: 'IBS-C', tag: 'Dietitian', tc: '#3D3A33', dot: '#B9B3FF', diet: true, cap: '79%', signal: 'Fewer symptoms after high-fiber breakfasts (4 of 5 days)', rec: 'Add soluble fiber at breakfast',
+      w: [['High-fiber breakfasts', 1], ['came before', 0], ['calmer days', 1], ['4 of 5 times.', 0]],
+      b: [60, 25, 55, 20, 58, 22, 50, 18, 55, 20, 52, 15, 48, 18], hr: [36, 34, 37, 33, 36, 34, 35, 33, 36, 34, 35, 33, 35, 34],
+      ev: [['Mon 8:00 AM', 'Oatmeal', 'Normal', 'None'], ['Tue 8:15 AM', 'Toast', 'Normal', 'Bloating 5']] }
+  ];
+  function dashHeading() {
+    var ok = S.db.ok, pending = PATIENTS.filter(function (p) { return !ok[p.id]; }).length;
+    return pending + ' suggestions <span class="gy">need your sign-off.</span> ' + (ok.sam ? 'No <span class="gy">high alerts right now.</span>' : 'Sam Patel <span class="gy">may be starting a flare.</span>');
+  }
+  function dashboard() {
+    var d = S.db, ok = d.ok;
+    var pending = PATIENTS.filter(function (p) { return !ok[p.id]; }).length;
+    var sel = PATIENTS.filter(function (p) { return p.id === d.sel; })[0];
+    var first = sel.name.split(' ')[0];
+    var kpis = [['Patients', '24', '#111', 'users'], ['Need sign-off', String(pending), '#111', 'pen'], ['High alert', ok.sam ? '0' : '1', '#B42318', 'flag'], ['Meals captured', '87%', '#111', 'utensils']];
+    var rows = PATIENTS.filter(function (p) { return d.role === 'phys' || p.diet; }).map(function (p) {
+      return '<tr class="' + (p.id === d.sel ? 'sel' : '') + '"><td><button class="pname" data-a="dbSel" data-v="' + p.id + '"><b>' + p.name + '</b><span style="color:' + p.tc + '"><i style="background:' + p.dot + '"></i>' + p.tag + ' · ' + p.cond + '</span></button></td><td style="color:#3D3A33">' + p.signal + '</td><td style="font-weight:700">' + p.rec + '</td><td style="text-align:right;white-space:nowrap"><button class="btn ' + (ok[p.id] ? 'done' : 'dark') + '" data-a="dbOk" data-v="' + p.id + '" style="padding:10px 16px;font-size:13px">' + (ok[p.id] ? 'Signed' : 'Approve') + '</button></td></tr>';
+    }).join('');
+    var line = sel.hr.map(function (v, i) { return (i * 20 + 10) + ',' + (140 - v * 1.3); }).join(' ');
+    return '<div style="display:flex;justify-content:flex-end"><div class="seg" role="group" aria-label="View as" style="width:260px">' +
+      '<button data-a="dbRole" data-v="phys" aria-pressed="' + (d.role === 'phys') + '">Physician</button><button data-a="dbRole" data-v="diet" aria-pressed="' + (d.role === 'diet') + '">Dietitian</button></div></div>' +
+      '<div class="kpis">' + kpis.map(function (k) { return '<div class="kpi"><div class="hd"><span class="ic">' + ic(k[3], 16) + '</span>' + k[0] + '</div><div class="v" style="color:' + k[2] + '">' + k[1] + '</div></div>'; }).join('') + '</div>' +
+      '<div class="split"><section class="panel" style="flex:1 1 100%"><h2 class="t" style="margin:0 0 8px;font-size:20px">' + (d.role === 'phys' ? 'Review queue' : 'Diet suggestions') + '</h2><div style="overflow-x:auto"><table><thead><tr><th>Patient</th><th>Signal</th><th>Suggestion</th><th><span class="sr">Action</span></th></tr></thead><tbody>' + rows + '</tbody></table></div></section>' +
+      '<section class="panel" aria-label="Patient detail" style="flex:1 1 100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:20px 32px;align-items:start"><div style="display:flex;flex-direction:column;gap:16px">' +
+      '<div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px"><span class="t" style="font-size:26px;font-weight:800;letter-spacing:-.02em">' + sel.name + '</span><span style="font-size:13px;color:#5C5952">' + sel.cond + ' · ' + sel.cap + ' meals captured</span></div>' +
+      '<div class="sent">' + words(sel.w) + '</div>' +
+      '<div><div style="display:flex;justify-content:space-between;font-size:12px;color:#5C5952;margin-bottom:8px"><span>Symptom level · 14 days</span><span style="color:#B42318;font-weight:600">— heart rate after meals</span></div>' +
+      '<div class="chart">' + sel.b.map(function (v) { return '<div><b></b><s style="height:' + Math.round(v * 1.2) + 'px"></s></div>'; }).join('') +
+      '<svg viewBox="0 0 280 140" preserveAspectRatio="none" role="img" aria-label="Heart rate after meals over 14 days"><polyline points="' + line + '" fill="none" stroke="#E5484D" stroke-width="2.5" vector-effect="non-scaling-stroke"></polyline></svg></div></div>' +
+      '</div><div style="display:flex;flex-direction:column;gap:14px"><div class="plan" style="display:block"><div style="font-size:12px;font-weight:700">Suggested</div><div class="t" style="font-size:20px;font-weight:800">' + sel.rec + '</div></div>' +
+      '<div>' + sel.ev.map(function (x) { return '<div class="evd"><span style="color:#5C5952">' + x[0] + '</span><span style="font-weight:700">' + x[1] + '</span><span style="color:#B42318;font-weight:700">' + x[2] + '</span><span style="font-weight:600">' + x[3] + '</span></div>'; }).join('') + '</div>' +
+      '<label for="dbnote" style="font-size:13px;font-weight:600">Note to patient, or why you disagree</label><textarea id="dbnote" rows="2" placeholder="No, I don’t think so because…" style="background:#F2F1EE"></textarea>' +
+      '<div class="btns" style="flex-wrap:wrap"><button class="btn ' + (ok[sel.id] ? 'done' : 'dark') + '" data-a="dbOk" data-v="' + sel.id + '">' + (ok[sel.id] ? 'Signed · sent to ' + first : 'Approve & send to ' + first) + '</button><button class="btn">Edit</button><button class="btn">Send to EHR</button></div></section></div>' +
+      '<section class="study"><div style="flex:1 1 300px"><div style="font-size:12px;font-weight:700;color:#FFD21F;letter-spacing:.08em">STUDY VIEW</div><div class="t" style="font-size:26px;font-weight:800;line-height:1.1;margin-top:8px">IBD Diet &amp; Flare Pilot <br><span class="dg">IRB-approved · de-identified for sponsors</span></div></div>' +
+      '<div style="flex:2 1 420px;display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:16px">' +
+      [['24', 'Enrolled'], ['87%', 'Meal capture'], ['79%', 'Check-in replies'], ['3 · 2', 'Flare warnings · confirmed']].map(function (c) { return '<div><div class="t" style="font-size:36px;font-weight:600;letter-spacing:-.02em">' + c[0] + '</div><div class="dg" style="font-size:12px">' + c[1] + '</div></div>'; }).join('') +
+      '</div><button class="chip yel">Export de-identified data</button></section>';
+  }
+
+  /* ---------- talking points ---------- */
+  var NOTES = [
+    null,
+    ['Meals log themselves from the watch. No food diary to fill in.', 'Green, orange, red = how often a food came before symptoms for this patient.', 'Plans come from you. Patients commit, and adherence is tracked daily.'],
+    ['Only what needs action reaches you, sorted by priority.', 'Every suggestion traces back to meals, heart rate and reported symptoms.', 'Approve, edit or disagree. Nothing reaches the patient without your sign-off.']
+  ];
+  function notes(i) {
+    return '<div class="notes"><h3>For GI review</h3>' + NOTES[i].map(function (n) { return '<div class="note">' + n + '</div>'; }).join('') + '</div>';
+  }
+
+  /* ---------- render ---------- */
+  function stageHtml() {
+    var i = S.screen, sc = SCREENS[i];
+    var head = '<div class="shead"><div><div class="eyebrow">' + sc.eyebrow + '</div><h2 class="h1">' + (i === 3 ? dashHeading() : sc.h) + '</h2></div>' +
+      '<div class="pn"><button class="chip" data-a="prev"' + (i === 0 ? ' disabled style="opacity:.4;cursor:default"' : '') + '>← Back</button>' +
+      (i < 3 ? '<button class="chip yel" data-a="next">Next: ' + SCREENS[i + 1].t + ' →</button>' : '<button class="chip dark" data-a="screen" data-v="0">Start over</button>') + '</div></div>';
+    if (i === 0) return head + '<div class="wgrid">' + watchMeal() + watchCheck() + '</div>';
+    if (i === 1) return head + '<div class="row">' + patientApp() + notes(1) + '</div>';
+    if (i === 2) return head + '<div class="row">' + clinicianApp() + notes(2) + '</div>';
+    return head + dashboard();
+  }
+  function navHtml() {
+    return SCREENS.map(function (s, i) {
+      return '<button data-a="screen" data-v="' + i + '"' + (S.screen === i ? ' aria-current="step"' : '') + '><span class="n">0' + (i + 1) + '</span><span class="tt">' + s.t + '</span><span class="ds">' + s.d + '</span></button>';
+    }).join('');
+  }
+  var stage = document.getElementById('stage'), nav = document.getElementById('nav');
+  function render() {
+    var keep = {};
+    ['ptScroll', 'clScroll'].forEach(function (id) { var el = document.getElementById(id); if (el) keep[id] = el.scrollTop; });
+    var vals = {};
+    stage.querySelectorAll('input[id],textarea[id]').forEach(function (el) { vals[el.id] = el.value; });
+    stage.innerHTML = stageHtml();
+    nav.innerHTML = navHtml();
+    Object.keys(keep).forEach(function (id) { var el = document.getElementById(id); if (el) el.scrollTop = keep[id]; });
+    Object.keys(vals).forEach(function (id) { var el = document.getElementById(id); if (el) el.value = vals[id]; });
+  }
+  function resetScroll(id) { var el = document.getElementById(id); if (el) el.scrollTop = 0; }
+
+  var A = {
+    screen: function (v) { S.screen = +v; window.scrollTo(0, 0); },
+    next: function () { S.screen = Math.min(3, S.screen + 1); window.scrollTo(0, 0); },
+    prev: function () { S.screen = Math.max(0, S.screen - 1); window.scrollTo(0, 0); },
+    mealListen: function () { go('meal', 'listen'); },
+    mealSpeak: function () { speak('meal', MEAL_WORDS, 'done'); },
+    mealLater: function () { go('meal', 'later'); },
+    mealRestart: function () { go('meal', 'buzz'); },
+    trigTime: function () { S.chk.trig = 'time'; go('chk', 'prompt'); },
+    trigHr: function () { S.chk.trig = 'hr'; go('chk', 'prompt'); },
+    chkGreat: function () { speak('chk', GREAT, 'great'); },
+    chkSym: function () { speak('chk', SYM, 'sym'); },
+    chkLater: function () { go('chk', 'later'); },
+    chkRestart: function () { go('chk', 'prompt'); },
+    ptTab: function (v) { S.pt.tab = v; S._resetPt = true; },
+    ptMeal: function (v) { S.pt.meal = v; },
+    ptSym: function (v) { S.pt.picked[v] = !S.pt.picked[v]; S.pt.saved = false; },
+    ptLevel: function (v) { S.pt.level = v; },
+    ptSave: function () { S.pt.saved = true; },
+    ptCommit: function () { S.pt.committed = !S.pt.committed; },
+    ptAsk: function () { S.pt.asked = true; },
+    clOk: function (v) { S.cl.ok[v] = !S.cl.ok[v]; },
+    clView: function (v) { S.cl.view = v; S._resetCl = true; },
+    dbSel: function (v) { S.db.sel = v; },
+    dbOk: function (v) { S.db.ok[v] = !S.db.ok[v]; },
+    dbRole: function (v) { S.db.role = v; }
+  };
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest('[data-a]');
+    if (!el || el.disabled) return;
+    var fn = A[el.getAttribute('data-a')];
+    if (!fn) return;
+    fn(el.getAttribute('data-v'));
+    render();
+    if (S._resetPt) { resetScroll('ptScroll'); S._resetPt = false; }
+    if (S._resetCl) { resetScroll('clScroll'); S._resetCl = false; }
+  });
+  render();
+})();
+</script>
+</body>
+</html>
