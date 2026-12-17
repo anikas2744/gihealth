@@ -160,6 +160,49 @@ tr.sel td{background:#FBFAF6}
 .chart svg{position:absolute;inset:0;width:100%;height:100%}
 .evd{display:grid;grid-template-columns:1.1fr 1fr 1fr 1fr;gap:8px;font-size:13px;padding:10px 0;border-top:1px solid var(--line)}
 .study{background:var(--ink);color:#fff;border-radius:22px;padding:26px;display:flex;flex-wrap:wrap;gap:24px;align-items:flex-end;justify-content:space-between}
+/* visit summary */
+.vs{background:#fff;border-radius:24px;padding:32px;max-width:1040px;display:flex;flex-direction:column;gap:26px}
+.vs h3{margin:0 0 10px;font-family:var(--disp);font-size:17px;font-weight:800}
+.vstop{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:flex-start}
+.vsname{font-family:var(--disp);font-size:32px;font-weight:800;letter-spacing:-.02em;line-height:1}
+.vsmeta{margin-top:8px;font-size:14px;color:var(--muted)}
+.vsstate{font-size:13px;font-weight:700;border-radius:99px;padding:8px 14px;background:var(--bg);white-space:nowrap}
+.vsstate.ok{background:#E3F4EA;color:var(--grT)}
+.vslead{margin:0;font-family:var(--disp);font-size:27px;font-weight:700;line-height:1.2;letter-spacing:-.015em;max-width:860px;text-wrap:pretty}
+.vsgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 36px}
+.vsbars{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0 5px;align-items:end}
+.vsbars .b{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;height:118px;font-size:13px;font-weight:700;border-bottom:1px solid #C9C5BB}
+.vsbars .b i{display:block;flex-shrink:0;width:100%;background:var(--ink);border-radius:4px 4px 0 0}
+.vsbars .band{margin-top:6px;border-radius:6px;padding:4px 8px;font-size:12px;font-weight:700;white-space:nowrap;background:var(--bg);color:var(--muted)}
+.vsbars .band.y{background:var(--y);color:var(--ink)}
+.vsax{display:flex;justify-content:space-between;margin-top:6px;font-size:12px;color:var(--muted)}
+.vsl{list-style:none;margin:0;padding:0}
+.vsl li{padding:11px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.45}
+.vsl li:first-child{border-top:0;padding-top:0}
+.vsl .hd{display:flex;justify-content:space-between;gap:12px;align-items:baseline;font-size:15px;font-weight:700}
+.vsl .hd em{font-style:normal;font-size:12px;font-weight:700;white-space:nowrap}
+.vsl .sub{color:var(--muted)}
+.vstx{font-size:14px;line-height:1.5}
+.vsstack{display:flex;flex-direction:column;gap:22px}
+.vsplan{background:var(--bg);border-radius:18px;padding:20px}
+.vspick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.vspick button{border:2px solid transparent;background:#fff;border-radius:14px;padding:13px 14px;text-align:left;cursor:pointer;display:grid;grid-template-columns:22px 1fr;gap:10px;font-size:14px;line-height:1.4}
+.vspick button[aria-checked="true"]{border-color:var(--ink)}
+.vspick button:disabled{cursor:default}
+.vspick .bx{width:20px;height:20px;border-radius:6px;border:2px solid #8A867C;display:flex;align-items:center;justify-content:center}
+.vspick [aria-checked="true"] .bx{background:var(--ink);border-color:var(--ink);color:#fff}
+.vspick b{display:block;font-size:15px}
+.vsact{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
+.vsact .btn{background:#fff}.vsact .btn.dark{background:var(--ink)}.vsact .btn.done{background:#E3F4EA}
+.vsact .btn:disabled{opacity:.45;cursor:default}
+.vssent{margin-top:16px;background:var(--y);border-radius:14px;padding:16px}
+.vssent ul{margin:8px 0 0;padding-left:18px;font-size:14px;line-height:1.6;font-weight:600}
+.vsnote{width:100%;margin-top:14px;font-size:13px;line-height:1.5}
+.vsq{max-width:1040px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.vsq h3{grid-column:1/-1;margin:0;font-size:14px;color:var(--muted)}
+@media (max-width:760px){.vs{padding:20px 16px}.vsbars{gap:0 4px}.vsbars .band{padding:4px 2px;font-size:11px;text-align:center}.vsgrid,.vspick,.vsq{grid-template-columns:minmax(0,1fr)}.vslead{font-size:22px}}
+@media print{@page{size:letter;margin:.45in}body{background:#fff}.app{display:block}aside,.shead,.vsq,.vsact,.vsnote{display:none!important}main{padding:0!important;display:block}.app{min-height:0}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.vs{padding:0;gap:11px;border-radius:0;max-width:none}.vsgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 26px}.vsstack{gap:9px}.vstx{font-size:12px}.vsbars .band{padding:3px 4px;font-size:11px;text-align:center}.vsmeta{margin-top:5px;font-size:12px}.vspick{grid-template-columns:repeat(2,minmax(0,1fr))}.vslead{font-size:19px}.vsname{font-size:26px}.vsl li{padding:5px 0;font-size:12px}.vsl .hd{font-size:13px}.vs h3{margin-bottom:6px;font-size:15px}.vsbars .b{height:78px}.vsplan{padding:12px}.vspick button{padding:8px 10px;font-size:12px}.vspick b{font-size:13px}.vssent{margin-top:10px;padding:10px 12px}.vssent ul{margin-top:4px;font-size:12px;line-height:1.45}}
 @media (max-width:1000px){.app{grid-template-columns:1fr}aside{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}main{padding:24px 16px 48px}.h1{font-size:34px}figure{max-width:520px}}
 @media (max-width:440px){.phone{width:100%;padding:8px;border-radius:44px}.pscreen{width:100%;border-radius:36px}}
 @media (prefers-reduced-motion:reduce){.rings .c,.wave i,.pop{animation:none}}
@@ -215,7 +258,8 @@ tr.sel td{background:#FBFAF6}
     chk: { step: 'prompt', n: 0, words: SYM, trig: 'time' },
     pt: { tab: 'today', meal: 'breakfast', picked: { Bloating: true }, level: 'Mild', saved: false, committed: true, asked: false },
     cl: { view: 'list', ok: {} },
-    db: { sel: 'sam', ok: {}, role: 'phys' }
+    db: { sel: 'sam', ok: {}, role: 'phys' },
+    vs: { pick: {}, signed: false, note: '' }
   };
   var timers = {};
   function speak(key, list, end) {
@@ -230,10 +274,11 @@ tr.sel td{background:#FBFAF6}
   function go(key, step) { clearInterval(timers[key]); S[key].step = step; S[key].n = 0; }
 
   var SCREENS = [
-    { t: 'Apple Watch', d: 'Meal detection + symptom check-in', eyebrow: '01 / 04 · Patient · Apple Watch', h: 'Eats. <span class="gy">Buzz.</span> Says it. <span class="gy">Logged.</span>' },
-    { t: 'Patient app', d: 'Meals, patterns, the doctor’s plan', eyebrow: '02 / 04 · Patient · iPhone', h: 'Sam sees <span class="gy">his day as</span> a sentence, <span class="gy">not a spreadsheet.</span>' },
-    { t: 'Clinician app', d: 'One-tap sign-off on the go', eyebrow: '03 / 04 · Clinician · iPhone', h: 'AI suggests. <span class="gy">You decide,</span> in one tap.' },
-    { t: 'Clinician dashboard', d: 'Review queue + study view', eyebrow: '04 / 04 · Clinician · Desktop', h: '' }
+    { t: 'Apple Watch', d: 'Meal detection + symptom check-in', eyebrow: '01 / 05 · Patient · Apple Watch', h: 'Eats. <span class="gy">Buzz.</span> Says it. <span class="gy">Logged.</span>' },
+    { t: 'Patient app', d: 'Meals, patterns, the doctor’s plan', eyebrow: '02 / 05 · Patient · iPhone', h: 'Sam sees <span class="gy">his day as</span> a sentence, <span class="gy">not a spreadsheet.</span>' },
+    { t: 'Clinician app', d: 'One-tap sign-off on the go', eyebrow: '03 / 05 · Clinician · iPhone', h: 'AI suggests. <span class="gy">You decide,</span> in one tap.' },
+    { t: 'Clinician dashboard', d: 'Review queue + study view', eyebrow: '04 / 05 · Clinician · Desktop', h: '' },
+    { t: 'Visit summary', d: 'One page to read before the visit', eyebrow: '05 / 05 · Clinician · Before the visit', h: 'Twelve weeks <span class="gy">of meals and symptoms,</span> on one page.' }
   ];
 
   /* ---------- screen 1: watch ---------- */
@@ -356,7 +401,7 @@ tr.sel td{background:#FBFAF6}
         '</div>';
     } else {
       body = '<div class="pbody" style="padding:22px 18px 24px;gap:14px"><button class="btn" data-a="clView" data-v="list" style="align-self:flex-start;background:#fff">← Back</button>' +
-        '<div><div class="t" style="font-size:32px;font-weight:800;letter-spacing:-.02em">Stacy Kim</div><div style="font-size:13px;color:#5C5952">IBS-D · 5 weeks · 91% of meals captured</div></div>' +
+        '<div><div class="t" style="font-size:32px;font-weight:800;letter-spacing:-.02em">Stacy Kim</div><div style="font-size:13px;color:#5C5952">IBS-D · 12 weeks · 91% of meals captured</div></div>' +
         '<div class="sent" style="font-size:21px">Gluten <span class="gy">meals led to</span> 28% more <span class="gy">symptom days; heart rate rose</span> +11 bpm <span class="gy">after them.</span></div>' +
         '<div class="plan" style="display:block"><div style="font-size:12px;font-weight:700">Suggested</div><div class="t" style="font-size:20px;font-weight:800">Gluten-free for 2 weeks</div></div>' +
         '<div class="card" style="padding:4px 14px;gap:0">' + [['Tue · 12:30 PM', 'Pasta', '+18', 'Cramping 6'], ['Thu · 7:45 PM', 'Pizza', '+13', 'Bloating 5'], ['Sat · 9:00 AM', 'Bagel', '+9', 'Urgency 4']].map(function (x) {
@@ -375,7 +420,7 @@ tr.sel td{background:#FBFAF6}
       b: [20, 15, 30, 25, 45, 50, 40, 65, 70, 60, 75, 80, 72, 85], hr: [30, 32, 35, 33, 45, 50, 48, 62, 70, 66, 74, 80, 78, 88],
       ev: [['Fri 1:10 PM', 'Burrito', '+16 bpm', 'Cramping 7'], ['Thu 7:30 PM', 'Pasta', '+14 bpm', 'Urgency 6'], ['Wed 12:40 PM', 'Soup', '+12 bpm', 'Fatigue 6']] },
     { id: 'stacy', name: 'Stacy Kim', cond: 'IBS-D', tag: 'Review', tc: '#6B4E00', dot: '#FFD21F', diet: true, cap: '91%', signal: '28% more symptom days after gluten meals · heart rate +11 bpm after them', rec: 'Gluten-free trial, 2 weeks',
-      w: [['Gluten', 1], ['meals led to', 0], ['28% more symptom days', 1], ['over 5 weeks.', 0]],
+      w: [['Gluten', 1], ['meals led to', 0], ['28% more symptom days', 1], ['over 12 weeks.', 0]],
       b: [55, 20, 60, 15, 25, 70, 20, 65, 10, 20, 58, 15, 62, 18], hr: [55, 30, 58, 28, 32, 66, 30, 62, 26, 30, 57, 28, 60, 30],
       ev: [['Tue 12:30 PM', 'Pasta', '+18 bpm', 'Cramping 6'], ['Thu 7:45 PM', 'Pizza', '+13 bpm', 'Bloating 5'], ['Sat 9:00 AM', 'Bagel', '+9 bpm', 'Urgency 4']] },
     { id: 'marcus', name: 'Marcus Lee', cond: 'IBS-M', tag: 'Test done', tc: '#1E6B45', dot: '#22A06B', diet: true, cap: '88%', signal: 'Shellfish pause finished · no change in symptom days', rec: 'End pause; reintroduce shellfish',
@@ -414,11 +459,80 @@ tr.sel td{background:#FBFAF6}
       '</div><div style="display:flex;flex-direction:column;gap:14px"><div class="plan" style="display:block"><div style="font-size:12px;font-weight:700">Suggested</div><div class="t" style="font-size:20px;font-weight:800">' + sel.rec + '</div></div>' +
       '<div>' + sel.ev.map(function (x) { return '<div class="evd"><span style="color:#5C5952">' + x[0] + '</span><span style="font-weight:700">' + x[1] + '</span><span style="color:#B42318;font-weight:700">' + x[2] + '</span><span style="font-weight:600">' + x[3] + '</span></div>'; }).join('') + '</div>' +
       '<label for="dbnote" style="font-size:13px;font-weight:600">Note to patient, or why you disagree</label><textarea id="dbnote" rows="2" placeholder="No, I don’t think so because…" style="background:#F2F1EE"></textarea>' +
-      '<div class="btns" style="flex-wrap:wrap"><button class="btn ' + (ok[sel.id] ? 'done' : 'dark') + '" data-a="dbOk" data-v="' + sel.id + '">' + (ok[sel.id] ? 'Signed · sent to ' + first : 'Approve & send to ' + first) + '</button><button class="btn">Edit</button><button class="btn">Send to EHR</button></div></section></div>' +
+      '<div class="btns" style="flex-wrap:wrap"><button class="btn ' + (ok[sel.id] ? 'done' : 'dark') + '" data-a="dbOk" data-v="' + sel.id + '">' + (ok[sel.id] ? 'Signed · sent to ' + first : 'Approve & send to ' + first) + '</button><button class="btn">Edit</button><button class="btn">Send to EHR</button>' + (sel.id === 'stacy' ? '<button class="btn" data-a="screen" data-v="4">Open visit summary</button>' : '') + '</div></section></div>' +
       '<section class="study"><div style="flex:1 1 300px"><div style="font-size:12px;font-weight:700;color:#FFD21F;letter-spacing:.08em">STUDY VIEW</div><div class="t" style="font-size:26px;font-weight:800;line-height:1.1;margin-top:8px">IBD Diet &amp; Flare Pilot <br><span class="dg">IRB-approved · de-identified for sponsors</span></div></div>' +
       '<div style="flex:2 1 420px;display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:16px">' +
       [['24', 'Enrolled'], ['87%', 'Meal capture'], ['79%', 'Check-in replies'], ['3 · 2', 'Flare warnings · confirmed']].map(function (c) { return '<div><div class="t" style="font-size:36px;font-weight:600;letter-spacing:-.02em">' + c[0] + '</div><div class="dg" style="font-size:12px">' + c[1] + '</div></div>'; }).join('') +
       '</div><button class="chip yel">Export de-identified data</button></section>';
+  }
+
+  /* ---------- screen 5: visit summary ---------- */
+  /* Sample data. Totals are derived from these so the page always adds up. */
+  var VS = {
+    weeks: [5, 5, 6, 5, 4, 5, 4, 4, 3, 2, 3, 3],   /* symptom days per week, Sep 13 to Dec 5 */
+    gluten: { on: [32, 50], off: [17, 34] },        /* symptom days, total days */
+    dairy: { on: [22, 38], off: [27, 46] },
+    meals: [229, 252], checks: [199, 252],
+    meds: [
+      ['Psyllium fiber', 'Not on chart', 'Daily since Oct 25. Taken 36 of 42 days.'],
+      ['Magnesium citrate', 'Not on chart', 'Every night, since before tracking. Can loosen stools.'],
+      ['Probiotic', 'Stopped', 'Sep 27 to Oct 10. Symptoms on 11 of 14 days, 10 of 14 before.'],
+      ['Loperamide', 'On chart', 'As needed. Used 7 times.']
+    ],
+    asks: ['“Should I keep taking the fiber?”', '“Is it OK to take loperamide before a flight?”'],
+    plan: [
+      ['celiac', 'Order a celiac blood test', 'No result on file. It has to come before any gluten-free trial.', 'Get your celiac blood test. Keep eating gluten until it’s done.'],
+      ['mag', 'Pause magnesium for 2 weeks', 'It can loosen stools, and it isn’t on her chart.', 'Pause your magnesium until Dec 21. We’ll check in on how you feel.'],
+      ['fiber', 'Keep psyllium, recheck in 4 weeks', 'Symptom days fell after she started it.', 'Keep taking your fiber every day. We’ll check in on Jan 4.'],
+      ['gluten', 'Gluten-free trial, later', 'Only if the celiac test is negative.', 'Don’t cut out gluten yet. Dr. Sinha will tell you when to start.']
+    ]
+  };
+  function sum(a) { return a.reduce(function (x, y) { return x + y; }, 0); }
+  function pct(f) { return Math.round(100 * f[0] / f[1]) + '%'; }
+  var VS_BEFORE = sum(VS.weeks.slice(0, 6)), VS_AFTER = sum(VS.weeks.slice(6));
+  function vsNoteText() {
+    var picked = VS.plan.filter(function (x) { return S.vs.pick[x[0]]; });
+    return 'Patient-reported data, Sep 13 to Dec 5, 2026 (Tera)\n' +
+      'Symptom days: ' + sum(VS.weeks) + ' of 84. ' + VS_BEFORE + ' of 42 before psyllium, ' + VS_AFTER + ' of 42 after.\n' +
+      'Gluten: symptoms on ' + VS.gluten.on.join(' of ') + ' days with, ' + VS.gluten.off.join(' of ') + ' days without. Association only.\n' +
+      'Dairy: ' + VS.dairy.on.join(' of ') + ' days with, ' + VS.dairy.off.join(' of ') + ' days without. No link seen.\n' +
+      'Medicines and supplements: ' + VS.meds.map(function (m) { return m[0] + ' (' + m[1].toLowerCase() + ')'; }).join(', ') + '.\n' +
+      'Data: ' + VS.meals[0] + ' of about ' + VS.meals[1] + ' meals captured.\n' +
+      'Plan: ' + (picked.length ? picked.map(function (x) { return x[1]; }).join('; ') + '.' : 'none chosen yet.');
+  }
+  function visitSummary() {
+    var v = S.vs, n = VS.plan.filter(function (x) { return v.pick[x[0]]; }).length;
+    var bars = VS.weeks.map(function (w) { return '<div class="b">' + w + '<i style="height:calc((100% - 24px) * ' + (w / 7).toFixed(3) + ')"></i></div>'; }).join('');
+    var pats = [
+      ['Gluten', 'Possible', '#B54708', 'Symptoms on ' + pct(VS.gluten.on) + ' of days with it (' + VS.gluten.on.join(' of ') + ') and ' + pct(VS.gluten.off) + ' of days without (' + VS.gluten.off.join(' of ') + ').'],
+      ['Psyllium fiber', 'May be helping', '#1E6B45', 'Symptom days went from ' + VS_BEFORE + ' of 42 to ' + VS_AFTER + ' of 42 after she started it.'],
+      ['Dairy', 'No link seen', '#5C5952', 'Stacy suspects it. Symptoms on ' + pct(VS.dairy.on) + ' of days with it and ' + pct(VS.dairy.off) + ' of days without.']
+    ];
+    var li = function (a, b, c, d) { return '<li><div class="hd"><span>' + a + '</span><em style="color:' + c + '">' + b + '</em></div><div class="sub">' + d + '</div></li>'; };
+    return '<article class="vs" aria-label="Visit summary for Stacy Kim">' +
+      '<div class="vstop"><div><div class="vsname">Stacy Kim</div><div class="vsmeta">34 · IBS-D · Visit Mon Dec 7, 10:20 AM · Data from Sep 13 to Dec 5</div></div>' +
+      '<span class="vsstate' + (v.signed ? ' ok' : '') + '">' + (v.signed ? 'Signed by Dr. Sinha' : 'Draft · not reviewed yet') + '</span></div>' +
+      '<p class="vslead">Fewer symptom days <span class="gy">since she started</span> fiber. <span class="gy">Gluten is a</span> possible trigger, <span class="gy">but she has</span> no celiac test on file.</p>' +
+      '<div class="vsgrid">' +
+      '<section><h3>Symptom days each week</h3><div class="vsbars" role="img" aria-label="Symptom days per week over 12 weeks: ' + VS.weeks.join(', ') + '. Probiotic in weeks 3 and 4, psyllium from week 7.">' + bars +
+        '<span class="band" style="grid-column:3/5;grid-row:2">Probiotic</span><span class="band y" style="grid-column:7/13;grid-row:2">Psyllium fiber</span></div><div class="vsax"><span>Sep 13</span><span>Dec 5</span></div></section>' +
+      '<section><h3>What might be linked</h3><ul class="vsl">' + pats.map(function (x) { return li(x[0], x[1], x[2], x[3]); }).join('') + '</ul></section>' +
+      '<section><h3>Medicines and supplements</h3><ul class="vsl">' + VS.meds.map(function (m) { return li(m[0], m[1], m[1] === 'Not on chart' ? '#B42318' : '#5C5952', m[2]); }).join('') + '</ul></section>' +
+      '<section class="vsstack"><div><h3>Stacy wants to ask</h3><ul class="vsl">' + VS.asks.map(function (a) { return '<li style="font-weight:600">' + a + '</li>'; }).join('') + '</ul></div>' +
+        '<div><h3>Warning signs</h3><div class="vstx">None reported. <span class="gy" style="color:#5C5952">Asked every week about bleeding, weight loss, fever and waking at night with symptoms.</span></div></div>' +
+        '<div><h3>How complete this is</h3><div class="vstx">' + pct(VS.meals) + ' of meals and ' + pct(VS.checks) + ' of symptom check-ins. <span style="color:#5C5952">14 of the ' + (VS.meals[1] - VS.meals[0]) + ' missed meals were weekend dinners.</span></div></div></section>' +
+      '</div>' +
+      '<section class="vsplan"><h3>Plan for after the visit</h3><div class="vspick">' + VS.plan.map(function (x) {
+        return '<button role="checkbox" data-a="vsPick" data-v="' + x[0] + '" aria-checked="' + !!v.pick[x[0]] + '"' + (v.signed ? ' disabled' : '') + '><span class="bx">' + (v.pick[x[0]] ? ic('check', 14, '#fff', 3.4) : '') + '</span><span><b>' + x[1] + '</b><span style="color:#5C5952">' + x[2] + '</span></span></button>';
+      }).join('') + '</div>' +
+      '<div class="vsact"><button class="btn ' + (v.signed ? 'done' : 'dark') + '" data-a="vsSign"' + (n ? '' : ' disabled') + '>' + (v.signed ? 'Signed · sent to Stacy' : n ? 'Sign and send to Stacy' : 'Choose what goes in the plan') + '</button>' +
+        (v.signed ? '<button class="btn" data-a="vsUndo">Change plan</button>' : '') + '<button class="btn" data-a="vsCopy">Copy for chart note</button><button class="btn" data-a="vsPrint">Print</button></div>' +
+      (v.note ? '<label class="sr" for="vsnote">Chart note</label><textarea class="vsnote" id="vsnote" rows="9" readonly></textarea><div class="vsnote" role="status" style="margin-top:4px;color:#5C5952">' + (v.note === 'ok' ? 'Copied. Paste it into your note.' : 'Select the text above to copy it.') + '</div>' : '') +
+      (v.signed ? '<div class="vssent"><strong style="font-size:13px">What Stacy gets on her phone</strong><ul>' + VS.plan.filter(function (x) { return v.pick[x[0]]; }).map(function (x) { return '<li>' + x[3] + '</li>'; }).join('') + '</ul></div>' : '') +
+      '</section>' +
+      '<div style="font-size:12px;color:#5C5952;line-height:1.5">Sample data, reported by the patient. A link between a food and symptoms does not show that the food caused them.</div>' +
+      '</article>' +
+      '<div class="vsq"><h3>Questions for the GI reading this</h3><div class="note">What would you do differently after reading this?</div><div class="note">What would you skip?</div><div class="note">What would you still have to ask her?</div></div>';
   }
 
   /* ---------- talking points ---------- */
@@ -436,11 +550,12 @@ tr.sel td{background:#FBFAF6}
     var i = S.screen, sc = SCREENS[i];
     var head = '<div class="shead"><div><div class="eyebrow">' + sc.eyebrow + '</div><h2 class="h1">' + (i === 3 ? dashHeading() : sc.h) + '</h2></div>' +
       '<div class="pn"><button class="chip" data-a="prev"' + (i === 0 ? ' disabled style="opacity:.4;cursor:default"' : '') + '>← Back</button>' +
-      (i < 3 ? '<button class="chip yel" data-a="next">Next: ' + SCREENS[i + 1].t + ' →</button>' : '<button class="chip dark" data-a="screen" data-v="0">Start over</button>') + '</div></div>';
+      (i < SCREENS.length - 1 ? '<button class="chip yel" data-a="next">Next: ' + SCREENS[i + 1].t + ' →</button>' : '<button class="chip dark" data-a="screen" data-v="0">Start over</button>') + '</div></div>';
     if (i === 0) return head + '<div class="wgrid">' + watchMeal() + watchCheck() + '</div>';
     if (i === 1) return head + '<div class="row">' + patientApp() + notes(1) + '</div>';
     if (i === 2) return head + '<div class="row">' + clinicianApp() + notes(2) + '</div>';
-    return head + dashboard();
+    if (i === 3) return head + dashboard();
+    return head + visitSummary();
   }
   function navHtml() {
     return SCREENS.map(function (s, i) {
@@ -457,12 +572,13 @@ tr.sel td{background:#FBFAF6}
     nav.innerHTML = navHtml();
     Object.keys(keep).forEach(function (id) { var el = document.getElementById(id); if (el) el.scrollTop = keep[id]; });
     Object.keys(vals).forEach(function (id) { var el = document.getElementById(id); if (el) el.value = vals[id]; });
+    var vn = document.getElementById('vsnote'); if (vn) vn.value = vsNoteText();
   }
   function resetScroll(id) { var el = document.getElementById(id); if (el) el.scrollTop = 0; }
 
   var A = {
     screen: function (v) { S.screen = +v; window.scrollTo(0, 0); },
-    next: function () { S.screen = Math.min(3, S.screen + 1); window.scrollTo(0, 0); },
+    next: function () { S.screen = Math.min(SCREENS.length - 1, S.screen + 1); window.scrollTo(0, 0); },
     prev: function () { S.screen = Math.max(0, S.screen - 1); window.scrollTo(0, 0); },
     mealListen: function () { go('meal', 'listen'); },
     mealSpeak: function () { speak('meal', MEAL_WORDS, 'done'); },
@@ -485,7 +601,17 @@ tr.sel td{background:#FBFAF6}
     clView: function (v) { S.cl.view = v; S._resetCl = true; },
     dbSel: function (v) { S.db.sel = v; },
     dbOk: function (v) { S.db.ok[v] = !S.db.ok[v]; },
-    dbRole: function (v) { S.db.role = v; }
+    dbRole: function (v) { S.db.role = v; },
+    vsPick: function (v) { S.vs.pick[v] = !S.vs.pick[v]; S.vs.note = ''; },
+    vsSign: function () { S.vs.signed = true; },
+    vsUndo: function () { S.vs.signed = false; },
+    vsCopy: function () {
+      S.vs.note = 'manual';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(vsNoteText()).then(function () { S.vs.note = 'ok'; render(); }, function () {});
+      }
+    },
+    vsPrint: function () { window.print(); }
   };
   document.addEventListener('click', function (e) {
     var el = e.target.closest('[data-a]');
